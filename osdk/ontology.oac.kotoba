@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-masago
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.masagomaterialsobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-masago")
+  (:iri-base "https://itonami.cloud/ns/masago-materials-observatory#")
+
+  (class :masago-materials-observatory/MaterialRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/chemicalFormula :masago-materials-observatory/crystalStructure :masago-materials-observatory/sourceDataset :masago-materials-observatory/licenseIdentifier :masago-materials-observatory/discoveryTimestamp :masago-materials-observatory/isWeaponizable])
+    (:invariant "isWeaponizable must always be false; no synthesis route, precursor, or enrichment procedure is representable (G1 guard).")
+    (:meaning "Core entity mirroring a material from the open-materials commons"))
+
+  (class :masago-materials-observatory/ConstituentElement
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/elementSymbol :masago-materials-observatory/atomicNumber :masago-materials-observatory/standardAtomicMass :masago-materials-observatory/electronegativity])
+    (:invariant "atomicNumber must be a positive integer in the range 1–118.")
+    (:meaning "Elemental composition node linked to materials"))
+
+  (class :masago-materials-observatory/ComputedProperty
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/propertyName :masago-materials-observatory/propertyValue :masago-materials-observatory/propertyUnit :masago-materials-observatory/computationMethod :masago-materials-observatory/isReliable])
+    (:invariant "propertyValue must be non-null and computationMethod must be one of DFT, MLIP, or empirical.")
+    (:meaning "DFT or MLIP-derived property attached to a material"))
+
+  (class :masago-materials-observatory/ApplicationClass
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/className :masago-materials-observatory/confidenceScore :masago-materials-observatory/isResearchOnly :masago-materials-observatory/lastEvaluated])
+    (:invariant "isResearchOnly must always be true; no make/buy or procurement routing is permitted.")
+    (:meaning "Downstream application category for candidate shortlisting"))
+
+  (class :masago-materials-observatory/DiscoveryCandidateReport
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/reportTitle :masago-materials-observatory/candidateCount :masago-materials-observatory/generatedAt :masago-materials-observatory/isRoutedToResearch])
+    (:invariant "isRoutedToResearch must always be true; reports are never routed to synthesis or procurement.")
+    (:meaning "Evidence report emitted by the discovery pipeline"))
+
+  (class :masago-materials-observatory/DatasetSourceAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:masago-materials-observatory/DomainGovernedArtifact])
+    (:primary-key :masago-materials-observatory/entityId)
+    (:required [:masago-materials-observatory/entityId :masago-materials-observatory/datasetName :masago-materials-observatory/datasetUrl :masago-materials-observatory/licenseType :masago-materials-observatory/attestedAt :masago-materials-observatory/isAttested])
+    (:invariant "licenseType must be a recognized open license (CC-BY-4.0, OGL, MIT, or equivalent permissive license).")
+    (:meaning "Provenance and license attestation for ingested datasets"))
+
+  (relation :masago-materials-observatory/materialContainsElement
+    (:from :masago-materials-observatory/MaterialRecord)
+    (:to :masago-materials-observatory/ConstituentElement)
+    (:foreign-key :masago-materials-observatory/entityId))
+
+  (relation :masago-materials-observatory/materialCarriesProperty
+    (:from :masago-materials-observatory/MaterialRecord)
+    (:to :masago-materials-observatory/ComputedProperty)
+    (:foreign-key :masago-materials-observatory/entityId))
+
+  (relation :masago-materials-observatory/materialCandidateForApplication
+    (:from :masago-materials-observatory/MaterialRecord)
+    (:to :masago-materials-observatory/ApplicationClass)
+    (:foreign-key :masago-materials-observatory/entityId))
+
+  (relation :masago-materials-observatory/reportShortlistsMaterial
+    (:from :masago-materials-observatory/DiscoveryCandidateReport)
+    (:to :masago-materials-observatory/MaterialRecord)
+    (:foreign-key :masago-materials-observatory/entityId))
+
+  (relation :masago-materials-observatory/attestationCoversDataset
+    (:from :masago-materials-observatory/DatasetSourceAttestation)
+    (:to :masago-materials-observatory/MaterialRecord)
+    (:foreign-key :masago-materials-observatory/entityId))
+
+  (action :masago-materials-observatory/ingest-material-record
+    (:target :masago-materials-observatory/MaterialRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a material record from an open-materials commons source dataset."))
+
+  (action :masago-materials-observatory/evaluate-application-candidate
+    (:target :masago-materials-observatory/ApplicationClass)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Score a material's fit for a given application class using computed properties."))
+
+  (action :masago-materials-observatory/generate-discovery-report
+    (:target :masago-materials-observatory/DiscoveryCandidateReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a candidate shortlist report from evaluated materials, routed to RESEARCH."))
+
+  (action :masago-materials-observatory/attest-dataset-provenance
+    (:target :masago-materials-observatory/DatasetSourceAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record and verify the provenance and license of an ingested dataset."))
+
+  (action :masago-materials-observatory/flag-weaponizable-guard
+    (:target :masago-materials-observatory/MaterialRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable."))
+
+)
