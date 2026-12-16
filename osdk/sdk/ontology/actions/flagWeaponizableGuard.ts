@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagWeaponizableGuard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chemicalFormula: {
-      displayName: 'ChemicalFormula';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,12 +28,6 @@ export namespace flagWeaponizableGuard {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    discoveryTimestamp: {
-      displayName: 'DiscoveryTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,14 +47,26 @@ export namespace flagWeaponizableGuard {
       nullable: false;
       type: 'string';
     };
+    formula: {
+      displayName: 'Formula';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isWeaponizable: {
-      displayName: 'IsWeaponizable';
+    ingestedAt: {
+      displayName: 'IngestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isPublicMirror: {
+      displayName: 'IsPublicMirror';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -71,8 +77,20 @@ export namespace flagWeaponizableGuard {
       nullable: true;
       type: 'string';
     };
-    sourceDataset: {
-      displayName: 'SourceDataset';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceRepository: {
+      displayName: 'SourceRepository';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,16 +110,14 @@ export namespace flagWeaponizableGuard {
   };
 
   /**
-   * Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.
+   * Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.
    */
   export interface Params {
-    readonly chemicalFormula: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly crystalStructure: ActionParam.PrimitiveType<'string'>;
-
-    readonly discoveryTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +125,21 @@ export namespace flagWeaponizableGuard {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly formula: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWeaponizable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly isPublicMirror?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly licenseIdentifier?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceDataset: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceRepository: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace flagWeaponizableGuard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.
+     * Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagWeaponizableGuard.Params,
@@ -140,30 +164,33 @@ export namespace flagWeaponizableGuard {
 }
 
 /**
- * Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.
+ * Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} chemicalFormula
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} crystalStructure
- * @param {ActionParam.PrimitiveType<"timestamp">} [discoveryTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} formula
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWeaponizable]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublicMirror]
  * @param {ActionParam.PrimitiveType<"string">} [licenseIdentifier]
- * @param {ActionParam.PrimitiveType<"string">} sourceDataset
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceRepository
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagWeaponizableGuard extends ActionDefinition<flagWeaponizableGuard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagWeaponizableGuard';
-    description: 'Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.';
+    description: 'Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.';
     displayName: 'Flag Weaponizable Guard';
     modifiedEntities: {
       MaterialRecord: {

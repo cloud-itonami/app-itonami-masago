@@ -18,15 +18,16 @@ import type {
 export namespace DatasetSourceAttestation {
   export type PropertyKeys =
     | 'attestedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datasetName'
-    | 'datasetUrl'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAttested'
-    | 'licenseType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -44,21 +45,15 @@ export namespace DatasetSourceAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatasetName'
-     */
-    readonly datasetName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatasetUrl'
-     */
-    readonly datasetUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +87,21 @@ export namespace DatasetSourceAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUrl'
+     */
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface DatasetSourceAttestation extends $ObjectTypeDefinition {
     strictProps: DatasetSourceAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatasetSourceAttestation';
-    description: 'Provenance attestation for an external dataset ingested into the observatory.';
+    description: 'A provenance attestation binding a dataset source to the VALIDATE_ONLY admission gate, ensuring FAIR-compliant ingestion.';
     displayName: 'Dataset Source Attestation';
     icon: {
       type: 'blueprint';
@@ -146,10 +153,10 @@ export interface DatasetSourceAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestedMaterials: $ObjectMetadata.Link<MaterialRecord, true>;
@@ -167,21 +174,15 @@ export interface DatasetSourceAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatasetName'
-       */
-      datasetName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatasetUrl'
-       */
-      datasetUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +216,21 @@ export interface DatasetSourceAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUrl'
+       */
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
