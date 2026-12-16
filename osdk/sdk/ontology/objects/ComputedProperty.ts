@@ -17,16 +17,19 @@ import type {
 
 export namespace ComputedProperty {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'computationMethod'
+    | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReliable'
+    | 'ontologyVerificationState'
     | 'propertyName'
     | 'propertyUnit'
     | 'propertyValue'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,21 @@ export namespace ComputedProperty {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ComputationMethod'
      */
     readonly computationMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,9 @@ export namespace ComputedProperty {
     /**
      *   property status: active
      *
-     *   display name: 'IsReliable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReliable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +110,12 @@ export namespace ComputedProperty {
      *   display name: 'PropertyValue'
      */
     readonly propertyValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ComputedProperty extends $ObjectTypeDefinition {
     strictProps: ComputedProperty.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComputedProperty';
-    description: 'A DFT- or MLIP-derived physical property attached to a material record.';
+    description: 'A DFT or MLIP-derived physical property attached to a material record, such as band gap or formation energy.';
     displayName: 'Computed Property';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ComputedProperty extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       materials: $ObjectMetadata.Link<MaterialRecord, false>;
@@ -161,9 +182,21 @@ export interface ComputedProperty extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ComputationMethod'
        */
       computationMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,9 @@ export interface ComputedProperty extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReliable'
+       *   display name: 'OntologyVerificationState'
        */
-      isReliable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +251,12 @@ export interface ComputedProperty extends $ObjectTypeDefinition {
        *   display name: 'PropertyValue'
        */
       propertyValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

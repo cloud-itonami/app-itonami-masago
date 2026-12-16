@@ -14,26 +14,20 @@ export namespace attestDatasetProvenance {
     attestedAt: {
       displayName: 'AttestedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    datasetName: {
-      displayName: 'DatasetName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    datasetUrl: {
-      displayName: 'DatasetUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -62,11 +56,23 @@ export namespace attestDatasetProvenance {
     isAttested: {
       displayName: 'IsAttested';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    licenseType: {
-      displayName: 'LicenseType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceUrl: {
+      displayName: 'SourceUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +92,14 @@ export namespace attestDatasetProvenance {
   };
 
   /**
-   * Record and verify the provenance and license of an ingested dataset.
+   * Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.
    */
   export interface Params {
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly datasetName: ActionParam.PrimitiveType<'string'>;
-
-    readonly datasetUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +109,13 @@ export namespace attestDatasetProvenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAttested?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAttested: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly licenseType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace attestDatasetProvenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record and verify the provenance and license of an ingested dataset.
+     * Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestDatasetProvenance.Params,
@@ -132,29 +140,30 @@ export namespace attestDatasetProvenance {
 }
 
 /**
- * Record and verify the provenance and license of an ingested dataset.
+ * Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datasetName
- * @param {ActionParam.PrimitiveType<"string">} datasetUrl
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAttested]
- * @param {ActionParam.PrimitiveType<"string">} licenseType
+ * @param {ActionParam.PrimitiveType<"boolean">} isAttested
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestDatasetProvenance extends ActionDefinition<attestDatasetProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestDatasetProvenance';
-    description: 'Record and verify the provenance and license of an ingested dataset.';
+    description: 'Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.';
     displayName: 'Attest Dataset Provenance';
     modifiedEntities: {
       DatasetSourceAttestation: {

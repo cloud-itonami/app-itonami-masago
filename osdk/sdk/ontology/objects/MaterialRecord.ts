@@ -4,8 +4,10 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConstituentElement } from './ConstituentElement.js';
 import type { ComputedProperty } from './ComputedProperty.js';
 import type { ApplicationClass } from './ApplicationClass.js';
-import type { DiscoveryCandidateReport } from './DiscoveryCandidateReport.js';
 import type { DatasetSourceAttestation } from './DatasetSourceAttestation.js';
+import type { DiscoveryCandidateReport } from './DiscoveryCandidateReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,35 +23,40 @@ import type {
 
 export namespace MaterialRecord {
   export type PropertyKeys =
-    | 'chemicalFormula'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'crystalStructure'
-    | 'discoveryTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'formula'
     | 'governanceStatus'
-    | 'isWeaponizable'
+    | 'ingestedAt'
+    | 'isPublicMirror'
     | 'licenseIdentifier'
-    | 'sourceDataset'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRepository'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly applicationClasses: ApplicationClass.ObjectSet;
-    readonly attestations: $SingleLinkAccessor<DatasetSourceAttestation>;
+    readonly attestingAttestations: $SingleLinkAccessor<DatasetSourceAttestation>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly computedProperties: ComputedProperty.ObjectSet;
     readonly constituentElements: ConstituentElement.ObjectSet;
-    readonly reports: $SingleLinkAccessor<DiscoveryCandidateReport>;
+    readonly coveringReports: $SingleLinkAccessor<DiscoveryCandidateReport>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalFormula'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chemicalFormula: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +69,6 @@ export namespace MaterialRecord {
      *   display name: 'CrystalStructure'
      */
     readonly crystalStructure: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DiscoveryTimestamp'
-     */
-    readonly discoveryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +90,27 @@ export namespace MaterialRecord {
     /**
      *   property status: active
      *
+     *   display name: 'Formula'
+     */
+    readonly formula: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsWeaponizable'
+     *   display name: 'IngestedAt'
      */
-    readonly isWeaponizable: $PropType['boolean'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsPublicMirror'
+     */
+    readonly isPublicMirror: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +120,21 @@ export namespace MaterialRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SourceDataset'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceDataset: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRepository'
+     */
+    readonly sourceRepository: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +177,7 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
     strictProps: MaterialRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaterialRecord';
-    description: 'A single material entry mirrored from the open-materials commons, identified by chemical formula and crystal structure.';
+    description: 'A single materials entry from the open-materials commons, carrying formula, crystal structure, and provenance metadata.';
     displayName: 'Material Record';
     icon: {
       type: 'blueprint';
@@ -161,17 +186,19 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       applicationClasses: $ObjectMetadata.Link<ApplicationClass, true>;
-      attestations: $ObjectMetadata.Link<DatasetSourceAttestation, false>;
+      attestingAttestations: $ObjectMetadata.Link<DatasetSourceAttestation, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       computedProperties: $ObjectMetadata.Link<ComputedProperty, true>;
       constituentElements: $ObjectMetadata.Link<ConstituentElement, true>;
-      reports: $ObjectMetadata.Link<DiscoveryCandidateReport, false>;
+      coveringReports: $ObjectMetadata.Link<DiscoveryCandidateReport, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,9 +207,9 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalFormula'
+       *   display name: 'CanonicalTargetId'
        */
-      chemicalFormula: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +222,6 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
        *   display name: 'CrystalStructure'
        */
       crystalStructure: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DiscoveryTimestamp'
-       */
-      discoveryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +243,27 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Formula'
+       */
+      formula: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsWeaponizable'
+       *   display name: 'IngestedAt'
        */
-      isWeaponizable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsPublicMirror'
+       */
+      isPublicMirror: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +273,21 @@ export interface MaterialRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceDataset'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceDataset: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRepository'
+       */
+      sourceRepository: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

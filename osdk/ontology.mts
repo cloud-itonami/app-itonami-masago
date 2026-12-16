@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-masago under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objMaterialRecord = defineObject({
   apiName: "MaterialRecord",
   displayName: "Material Record",
   pluralDisplayName: "Material Records",
-  description: "A single material entry mirrored from the open-materials commons, identified by chemical formula and crystal structure.",
+  description: "A single materials entry from the open-materials commons, carrying formula, crystal structure, and provenance metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    chemicalFormula: str(),
+    formula: str(),
     crystalStructure: str(),
-    sourceDataset: str(),
+    sourceRepository: str(),
     licenseIdentifier: str(),
-    discoveryTimestamp: ts(),
-    isWeaponizable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ingestedAt: ts(),
+    isPublicMirror: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objConstituentElement = defineObject({
   apiName: "ConstituentElement",
   displayName: "Constituent Element",
   pluralDisplayName: "Constituent Elements",
-  description: "A chemical element that forms part of a material's composition.",
+  description: "A chemical element that forms part of a material's composition, drawn from the periodic table.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,12 +164,15 @@ export const objConstituentElement = defineObject({
     entityId: str(),
     elementSymbol: str(),
     atomicNumber: int(),
-    standardAtomicMass: dbl(),
+    standardAtomicWeight: dbl(),
     electronegativity: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +182,7 @@ export const objComputedProperty = defineObject({
   apiName: "ComputedProperty",
   displayName: "Computed Property",
   pluralDisplayName: "Computed Propertys",
-  description: "A DFT- or MLIP-derived physical property attached to a material record.",
+  description: "A DFT or MLIP-derived physical property attached to a material record, such as band gap or formation energy.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -142,11 +192,14 @@ export const objComputedProperty = defineObject({
     propertyValue: dbl(),
     propertyUnit: str(),
     computationMethod: str(),
-    isReliable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +209,7 @@ export const objApplicationClass = defineObject({
   apiName: "ApplicationClass",
   displayName: "Application Class",
   pluralDisplayName: "Application Classes",
-  description: "A downstream application category for which a material is a candidate (battery, catalysis, structural, etc.).",
+  description: "A downstream application category for which a material is a candidate, such as battery electrode or photovoltaic absorber.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -164,35 +217,15 @@ export const objApplicationClass = defineObject({
     entityId: str(),
     className: str(),
     confidenceScore: dbl(),
-    isResearchOnly: bool(),
-    lastEvaluated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDiscoveryCandidateReport = defineObject({
-  apiName: "DiscoveryCandidateReport",
-  displayName: "Discovery Candidate Report",
-  pluralDisplayName: "Discovery Candidate Reports",
-  description: "An evidence report emitted by the discovery pipeline, listing materials shortlisted for human-scientist review.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reportTitle: str(),
-    candidateCount: int(),
-    generatedAt: ts(),
-    isRoutedToResearch: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isResearchCandidate: bool(),
+    reviewedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,21 +235,49 @@ export const objDatasetSourceAttestation = defineObject({
   apiName: "DatasetSourceAttestation",
   displayName: "Dataset Source Attestation",
   pluralDisplayName: "Dataset Source Attestations",
-  description: "Provenance attestation for an external dataset ingested into the observatory.",
+  description: "A provenance attestation binding a dataset source to the VALIDATE_ONLY admission gate, ensuring FAIR-compliant ingestion.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    datasetName: str(),
-    datasetUrl: str(),
-    licenseType: str(),
+    sourceUrl: str(),
     attestedAt: ts(),
     isAttested: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDiscoveryCandidateReport = defineObject({
+  apiName: "DiscoveryCandidateReport",
+  displayName: "Discovery Candidate Report",
+  pluralDisplayName: "Discovery Candidate Reports",
+  description: "An edge-primary discovery-evidence report routed to RESEARCH as a candidate shortlist for human scientists.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reportTitle: str(),
+    candidateCount: int(),
+    discoveryMethod: str(),
+    generatedAt: ts(),
+    isRoutedToResearch: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -291,31 +352,8 @@ export const linkMaterialCandidateForApplication = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReportShortlistsMaterial = defineLink({
-  apiName: "reportShortlistsMaterial",
-  one: {
-    object: objDiscoveryCandidateReport,
-    metadata: {
-      apiName: "shortlistedMaterials",
-      displayName: "shortlistedMaterials",
-      pluralDisplayName: "shortlistedMaterials",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMaterialRecord,
-    metadata: {
-      apiName: "reports",
-      displayName: "reports",
-      pluralDisplayName: "reports",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAttestationCoversDataset = defineLink({
-  apiName: "attestationCoversDataset",
+export const linkDatasetSourceAttestsMaterial = defineLink({
+  apiName: "datasetSourceAttestsMaterial",
   one: {
     object: objDatasetSourceAttestation,
     metadata: {
@@ -328,64 +366,95 @@ export const linkAttestationCoversDataset = defineLink({
   toMany: {
     object: objMaterialRecord,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
+      apiName: "attestingAttestations",
+      displayName: "attestingAttestations",
+      pluralDisplayName: "attestingAttestations",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkDiscoveryReportCoversMaterial = defineLink({
+  apiName: "discoveryReportCoversMaterial",
+  one: {
+    object: objDiscoveryCandidateReport,
+    metadata: {
+      apiName: "coveredMaterials",
+      displayName: "coveredMaterials",
+      pluralDisplayName: "coveredMaterials",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMaterialRecord,
+    metadata: {
+      apiName: "coveringReports",
+      displayName: "coveringReports",
+      pluralDisplayName: "coveringReports",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "masagoMaterialsObservatoryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "masagoMaterialsObservatoryGovernedRecords",
+      displayName: "masagoMaterialsObservatoryGovernedRecords",
+      pluralDisplayName: "masagoMaterialsObservatoryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMaterialRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "masagoMaterialsObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "masagoMaterialsObservatoryDomainItems",
+      displayName: "masagoMaterialsObservatoryDomainItems",
+      pluralDisplayName: "masagoMaterialsObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMaterialRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestMaterialRecord = defineCreateObjectAction({
   objectType: objMaterialRecord,
   apiName: "ingest-material-record",
   displayName: "Ingest Material Record",
-  description: "Create or update a material record from an open-materials commons source dataset.",
+  description: "Ingest a new material record from an open-materials commons source into the Datom log, validating FAIR compliance and license metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chemicalFormula: reqStr(),
+    formula: reqStr(),
     crystalStructure: reqStr(),
-    sourceDataset: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateApplicationCandidate = defineCreateObjectAction({
-  objectType: objApplicationClass,
-  apiName: "evaluate-application-candidate",
-  displayName: "Evaluate Application Candidate",
-  description: "Score a material's fit for a given application class using computed properties.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    className: reqStr(),
-    confidenceScore: reqDbl(),
-    isResearchOnly: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGenerateDiscoveryReport = defineCreateObjectAction({
-  objectType: objDiscoveryCandidateReport,
-  apiName: "generate-discovery-report",
-  displayName: "Generate Discovery Report",
-  description: "Produce a candidate shortlist report from evaluated materials, routed to RESEARCH.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reportTitle: reqStr(),
-    candidateCount: reqInt(),
-    generatedAt: reqTs(),
+    sourceRepository: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +467,32 @@ export const actionAttestDatasetProvenance = defineCreateObjectAction({
   objectType: objDatasetSourceAttestation,
   apiName: "attest-dataset-provenance",
   displayName: "Attest Dataset Provenance",
-  description: "Record and verify the provenance and license of an ingested dataset.",
+  description: "Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datasetName: reqStr(),
-    datasetUrl: reqStr(),
-    licenseType: reqStr(),
+    sourceUrl: reqStr(),
+    attestedAt: reqTs(),
+    isAttested: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEvaluateApplicationCandidate = defineCreateObjectAction({
+  objectType: objApplicationClass,
+  apiName: "evaluate-application-candidate",
+  displayName: "Evaluate Application Candidate",
+  description: "Score and flag a material as a candidate for a specific application class, computing the confidence score and routing to RESEARCH.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    className: reqStr(),
+    confidenceScore: reqDbl(),
+    isResearchCandidate: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +505,32 @@ export const actionFlagWeaponizableGuard = defineCreateObjectAction({
   objectType: objMaterialRecord,
   apiName: "flag-weaponizable-guard",
   displayName: "Flag Weaponizable Guard",
-  description: "Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.",
+  description: "Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chemicalFormula: reqStr(),
+    formula: reqStr(),
     crystalStructure: reqStr(),
-    sourceDataset: reqStr(),
+    sourceRepository: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateDiscoveryReport = defineCreateObjectAction({
+  objectType: objDiscoveryCandidateReport,
+  apiName: "generate-discovery-report",
+  displayName: "Generate Discovery Report",
+  description: "Produce an edge-primary discovery-evidence report from filtered material records and route the candidate shortlist to RESEARCH.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportTitle: reqStr(),
+    candidateCount: reqInt(),
+    discoveryMethod: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

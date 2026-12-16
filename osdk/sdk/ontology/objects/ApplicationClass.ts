@@ -17,6 +17,7 @@ import type {
 
 export namespace ApplicationClass {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'className'
     | 'confidenceScore'
     | 'createdAt'
@@ -24,8 +25,10 @@ export namespace ApplicationClass {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResearchOnly'
-    | 'lastEvaluated'
+    | 'isResearchCandidate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace ApplicationClass {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace ApplicationClass {
     /**
      *   property status: active
      *
-     *   display name: 'IsResearchOnly'
+     *   display name: 'IsResearchCandidate'
      */
-    readonly isResearchOnly: $PropType['boolean'] | undefined;
+    readonly isResearchCandidate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ApplicationClass extends $ObjectTypeDefinition {
     strictProps: ApplicationClass.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ApplicationClass';
-    description: 'A downstream application category for which a material is a candidate (battery, catalysis, structural, etc.).';
+    description: 'A downstream application category for which a material is a candidate, such as battery electrode or photovoltaic absorber.';
     displayName: 'Application Class';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ApplicationClass extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       materials: $ObjectMetadata.Link<MaterialRecord, false>;
@@ -151,6 +172,12 @@ export interface ApplicationClass extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface ApplicationClass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResearchOnly'
+       *   display name: 'IsResearchCandidate'
        */
-      isResearchOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isResearchCandidate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

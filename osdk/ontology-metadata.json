@@ -2,7 +2,7 @@
   "actionTypes": {
     "attest-dataset-provenance": {
       "apiName": "attest-dataset-provenance",
-      "description": "Record and verify the provenance and license of an ingested dataset.",
+      "description": "Record a provenance attestation for a dataset source, binding the SHA-256 validation digest and setting the egress posture flag.",
       "displayName": "Attest Dataset Provenance",
       "operations": [
         {
@@ -17,6 +17,15 @@
           },
           "description": "",
           "displayName": "AttestedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -26,24 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "datasetName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatasetName",
-          "required": true,
-          "typeClasses": []
-        },
-        "datasetUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatasetUrl",
           "required": true,
           "typeClasses": []
         },
@@ -133,15 +124,33 @@
           },
           "description": "",
           "displayName": "IsAttested",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "licenseType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LicenseType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUrl",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "evaluate-application-candidate": {
       "apiName": "evaluate-application-candidate",
-      "description": "Score a material's fit for a given application class using computed properties.",
+      "description": "Score and flag a material as a candidate for a specific application class, computing the confidence score and routing to RESEARCH.",
       "displayName": "Evaluate Application Candidate",
       "operations": [
         {
@@ -178,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "className": {
           "dataType": {
             "type": "string"
@@ -285,21 +303,39 @@
             }
           }
         },
-        "isResearchOnly": {
+        "isResearchCandidate": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResearchOnly",
+          "displayName": "IsResearchCandidate",
           "required": true,
           "typeClasses": []
         },
-        "lastEvaluated": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluated",
+          "displayName": "ReviewedAt",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +363,7 @@
     },
     "flag-weaponizable-guard": {
       "apiName": "flag-weaponizable-guard",
-      "description": "Enforce the G1 guard by verifying that no weaponizable application or synthesis route is representable.",
+      "description": "Apply the G1 research-only guard to a material record, ensuring it is never used for weapons-design or synthesis-recipe purposes.",
       "displayName": "Flag Weaponizable Guard",
       "operations": [
         {
@@ -336,13 +372,13 @@
         }
       ],
       "parameters": {
-        "chemicalFormula": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChemicalFormula",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -361,15 +397,6 @@
           "description": "",
           "displayName": "CrystalStructure",
           "required": true,
-          "typeClasses": []
-        },
-        "discoveryTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DiscoveryTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -417,6 +444,15 @@
             }
           }
         },
+        "formula": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Formula",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -452,12 +488,21 @@
             }
           }
         },
-        "isWeaponizable": {
+        "ingestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPublicMirror": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsWeaponizable",
+          "displayName": "IsPublicMirror",
           "required": false,
           "typeClasses": []
         },
@@ -470,12 +515,30 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceDataset": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceDataset",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceRepository": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceRepository",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
     },
     "generate-discovery-report": {
       "apiName": "generate-discovery-report",
-      "description": "Produce a candidate shortlist report from evaluated materials, routed to RESEARCH.",
+      "description": "Produce an edge-primary discovery-evidence report from filtered material records and route the candidate shortlist to RESEARCH.",
       "displayName": "Generate Discovery Report",
       "operations": [
         {
@@ -521,12 +584,30 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "discoveryMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DiscoveryMethod",
           "required": true,
           "typeClasses": []
         },
@@ -581,7 +662,7 @@
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -628,6 +709,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "reportTitle": {
           "dataType": {
             "type": "string"
@@ -635,6 +725,15 @@
           "description": "",
           "displayName": "ReportTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +760,7 @@
     },
     "ingest-material-record": {
       "apiName": "ingest-material-record",
-      "description": "Create or update a material record from an open-materials commons source dataset.",
+      "description": "Ingest a new material record from an open-materials commons source into the Datom log, validating FAIR compliance and license metadata.",
       "displayName": "Ingest Material Record",
       "operations": [
         {
@@ -670,13 +769,13 @@
         }
       ],
       "parameters": {
-        "chemicalFormula": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChemicalFormula",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -695,15 +794,6 @@
           "description": "",
           "displayName": "CrystalStructure",
           "required": true,
-          "typeClasses": []
-        },
-        "discoveryTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DiscoveryTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -751,6 +841,15 @@
             }
           }
         },
+        "formula": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Formula",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -786,12 +885,21 @@
             }
           }
         },
-        "isWeaponizable": {
+        "ingestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPublicMirror": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsWeaponizable",
+          "displayName": "IsPublicMirror",
           "required": false,
           "typeClasses": []
         },
@@ -804,12 +912,30 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceDataset": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceDataset",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceRepository": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceRepository",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-masago under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ApplicationClass": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -970,7 +1088,7 @@
         "aliases": [],
         "apiName": "ApplicationClass",
         "datasources": [],
-        "description": "A downstream application category for which a material is a candidate (battery, catalysis, structural, etc.).",
+        "description": "A downstream application category for which a material is a candidate, such as battery electrode or photovoltaic absorber.",
         "displayName": "Application Class",
         "icon": {
           "color": "#2D72D2",
@@ -980,6 +1098,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ApplicationClass.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "className": {
             "dataType": {
               "type": "string"
@@ -1064,24 +1194,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResearchOnly": {
+          "isResearchCandidate": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResearchOnly",
-            "rid": "ri.ApplicationClass.isResearchOnly",
+            "displayName": "IsResearchCandidate",
+            "rid": "ri.ApplicationClass.isResearchCandidate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluated": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ApplicationClass.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ApplicationClass.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastEvaluated",
-            "rid": "ri.ApplicationClass.lastEvaluated",
+            "displayName": "ReviewedAt",
+            "rid": "ri.ApplicationClass.reviewedAt",
             "status": {
               "type": "active"
             },
@@ -1122,7 +1276,7 @@
     "ComputedProperty": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1144,7 +1298,7 @@
         "aliases": [],
         "apiName": "ComputedProperty",
         "datasources": [],
-        "description": "A DFT- or MLIP-derived physical property attached to a material record.",
+        "description": "A DFT or MLIP-derived physical property attached to a material record, such as band gap or formation energy.",
         "displayName": "Computed Property",
         "icon": {
           "color": "#2D72D2",
@@ -1154,12 +1308,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComputedProperty.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computationMethod": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ComputationMethod",
             "rid": "ri.ComputedProperty.computationMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ComputedProperty.computedAt",
             "status": {
               "type": "active"
             },
@@ -1226,12 +1404,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReliable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsReliable",
-            "rid": "ri.ComputedProperty.isReliable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComputedProperty.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1274,6 +1452,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComputedProperty.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1308,7 +1498,7 @@
     "ConstituentElement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1330,7 +1520,7 @@
         "aliases": [],
         "apiName": "ConstituentElement",
         "datasources": [],
-        "description": "A chemical element that forms part of a material's composition.",
+        "description": "A chemical element that forms part of a material's composition, drawn from the periodic table.",
         "displayName": "Constituent Element",
         "icon": {
           "color": "#2D72D2",
@@ -1346,6 +1536,18 @@
             },
             "displayName": "AtomicNumber",
             "rid": "ri.ConstituentElement.atomicNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstituentElement.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1638,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "standardAtomicMass": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstituentElement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstituentElement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "standardAtomicWeight": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "StandardAtomicMass",
-            "rid": "ri.ConstituentElement.standardAtomicMass",
+            "displayName": "StandardAtomicWeight",
+            "rid": "ri.ConstituentElement.standardAtomicWeight",
             "status": {
               "type": "active"
             },
@@ -1482,7 +1708,7 @@
     "DatasetSourceAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1494,7 +1720,7 @@
           "apiName": "attestedMaterials",
           "cardinality": "MANY",
           "displayName": "attestedMaterials",
-          "linkTypeRid": "ri.DatasetSourceAttestation.attestation-covers-dataset.MaterialRecord",
+          "linkTypeRid": "ri.DatasetSourceAttestation.dataset-source-attests-material.MaterialRecord",
           "objectTypeApiName": "MaterialRecord",
           "status": "ACTIVE"
         }
@@ -1503,7 +1729,7 @@
         "aliases": [],
         "apiName": "DatasetSourceAttestation",
         "datasources": [],
-        "description": "Provenance attestation for an external dataset ingested into the observatory.",
+        "description": "A provenance attestation binding a dataset source to the VALIDATE_ONLY admission gate, ensuring FAIR-compliant ingestion.",
         "displayName": "Dataset Source Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1525,36 +1751,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatasetSourceAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DatasetSourceAttestation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datasetName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatasetName",
-            "rid": "ri.DatasetSourceAttestation.datasetName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datasetUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatasetUrl",
-            "rid": "ri.DatasetSourceAttestation.datasetUrl",
             "status": {
               "type": "active"
             },
@@ -1621,12 +1835,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseType",
-            "rid": "ri.DatasetSourceAttestation.licenseType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatasetSourceAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatasetSourceAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.DatasetSourceAttestation.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1667,7 +1905,7 @@
     "DiscoveryCandidateReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1676,10 +1914,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "shortlistedMaterials",
+          "apiName": "coveredMaterials",
           "cardinality": "MANY",
-          "displayName": "shortlistedMaterials",
-          "linkTypeRid": "ri.DiscoveryCandidateReport.report-shortlists-material.MaterialRecord",
+          "displayName": "coveredMaterials",
+          "linkTypeRid": "ri.DiscoveryCandidateReport.discovery-report-covers-material.MaterialRecord",
           "objectTypeApiName": "MaterialRecord",
           "status": "ACTIVE"
         }
@@ -1688,7 +1926,7 @@
         "aliases": [],
         "apiName": "DiscoveryCandidateReport",
         "datasources": [],
-        "description": "An evidence report emitted by the discovery pipeline, listing materials shortlisted for human-scientist review.",
+        "description": "An edge-primary discovery-evidence report routed to RESEARCH as a candidate shortlist for human scientists.",
         "displayName": "Discovery Candidate Report",
         "icon": {
           "color": "#2D72D2",
@@ -1710,12 +1948,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DiscoveryCandidateReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DiscoveryCandidateReport.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "discoveryMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DiscoveryMethod",
+            "rid": "ri.DiscoveryCandidateReport.discoveryMethod",
             "status": {
               "type": "active"
             },
@@ -1794,12 +2056,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DiscoveryCandidateReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "reportTitle": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ReportTitle",
             "rid": "ri.DiscoveryCandidateReport.reportTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DiscoveryCandidateReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1840,7 +2126,7 @@
     "MaterialRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1873,21 +2159,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "reports",
+          "apiName": "attestingAttestations",
           "cardinality": "ONE",
-          "displayName": "reports",
+          "displayName": "attestingAttestations",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DiscoveryCandidateReport.report-shortlists-material.MaterialRecord",
+          "linkTypeRid": "ri.DatasetSourceAttestation.dataset-source-attests-material.MaterialRecord",
+          "objectTypeApiName": "DatasetSourceAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringReports",
+          "cardinality": "ONE",
+          "displayName": "coveringReports",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DiscoveryCandidateReport.discovery-report-covers-material.MaterialRecord",
           "objectTypeApiName": "DiscoveryCandidateReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestations",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "attestations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DatasetSourceAttestation.attestation-covers-dataset.MaterialRecord",
-          "objectTypeApiName": "DatasetSourceAttestation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.masago-materials-observatory-to-repository-anchor.MaterialRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.masago-materials-observatory-to-canonical-parent.MaterialRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1895,7 +2199,7 @@
         "aliases": [],
         "apiName": "MaterialRecord",
         "datasources": [],
-        "description": "A single material entry mirrored from the open-materials commons, identified by chemical formula and crystal structure.",
+        "description": "A single materials entry from the open-materials commons, carrying formula, crystal structure, and provenance metadata.",
         "displayName": "Material Record",
         "icon": {
           "color": "#2D72D2",
@@ -1905,12 +2209,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chemicalFormula": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChemicalFormula",
-            "rid": "ri.MaterialRecord.chemicalFormula",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1935,18 +2239,6 @@
             },
             "displayName": "CrystalStructure",
             "rid": "ri.MaterialRecord.crystalStructure",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "discoveryTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DiscoveryTimestamp",
-            "rid": "ri.MaterialRecord.discoveryTimestamp",
             "status": {
               "type": "active"
             },
@@ -1989,6 +2281,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "formula": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Formula",
+            "rid": "ri.MaterialRecord.formula",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2001,12 +2305,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWeaponizable": {
+          "ingestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IngestedAt",
+            "rid": "ri.MaterialRecord.ingestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPublicMirror": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsWeaponizable",
-            "rid": "ri.MaterialRecord.isWeaponizable",
+            "displayName": "IsPublicMirror",
+            "rid": "ri.MaterialRecord.isPublicMirror",
             "status": {
               "type": "active"
             },
@@ -2025,12 +2341,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceDataset": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceDataset",
-            "rid": "ri.MaterialRecord.sourceDataset",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceRepository": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceRepository",
+            "rid": "ri.MaterialRecord.sourceRepository",
             "status": {
               "type": "active"
             },
@@ -2067,54 +2407,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "masagoMaterialsObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "masagoMaterialsObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.masago-materials-observatory-to-repository-anchor.MaterialRecord",
+          "objectTypeApiName": "MaterialRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "masagoMaterialsObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "masagoMaterialsObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.masago-materials-observatory-to-canonical-parent.MaterialRecord",
+          "objectTypeApiName": "MaterialRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMasago",
-    "description": "Governed research-evidence ontology mirroring the public open-materials commons (OMat24, Materials Project, OQMD, NOMAD, AFLOW, JARVIS) into a discovery-evidence graph for materials-science candidate",
+    "description": "Governed research-evidence ontology mirroring public open-materials commons (OMat24, Materials Project, OQMD, NOMAD, AFLOW, JARVIS) into the Kotoba Datom log for materials-science discovery.",
     "displayName": "Masago Materials Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-masago-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

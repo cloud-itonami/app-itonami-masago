@@ -18,19 +18,23 @@ import type {
 export namespace DiscoveryCandidateReport {
   export type PropertyKeys =
     | 'candidateCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'discoveryMethod'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
     | 'isRoutedToResearch'
+    | 'ontologyVerificationState'
     | 'reportTitle'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shortlistedMaterials: MaterialRecord.ObjectSet;
+    readonly coveredMaterials: MaterialRecord.ObjectSet;
   }
 
   export interface Props {
@@ -43,9 +47,21 @@ export namespace DiscoveryCandidateReport {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DiscoveryMethod'
+     */
+    readonly discoveryMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +101,21 @@ export namespace DiscoveryCandidateReport {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReportTitle'
      */
     readonly reportTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface DiscoveryCandidateReport extends $ObjectTypeDefinition {
     strictProps: DiscoveryCandidateReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DiscoveryCandidateReport';
-    description: 'An evidence report emitted by the discovery pipeline, listing materials shortlisted for human-scientist review.';
+    description: 'An edge-primary discovery-evidence report routed to RESEARCH as a candidate shortlist for human scientists.';
     displayName: 'Discovery Candidate Report';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface DiscoveryCandidateReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shortlistedMaterials: $ObjectMetadata.Link<MaterialRecord, true>;
+      coveredMaterials: $ObjectMetadata.Link<MaterialRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +188,21 @@ export interface DiscoveryCandidateReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DiscoveryMethod'
+       */
+      discoveryMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +242,21 @@ export interface DiscoveryCandidateReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReportTitle'
        */
       reportTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

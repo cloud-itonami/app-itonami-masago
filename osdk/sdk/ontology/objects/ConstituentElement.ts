@@ -18,6 +18,7 @@ import type {
 export namespace ConstituentElement {
   export type PropertyKeys =
     | 'atomicNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'electronegativity'
@@ -25,7 +26,9 @@ export namespace ConstituentElement {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'standardAtomicMass'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'standardAtomicWeight'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,6 +43,12 @@ export namespace ConstituentElement {
      *   display name: 'AtomicNumber'
      */
     readonly atomicNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace ConstituentElement {
     /**
      *   property status: active
      *
-     *   display name: 'StandardAtomicMass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly standardAtomicMass: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StandardAtomicWeight'
+     */
+    readonly standardAtomicWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ConstituentElement extends $ObjectTypeDefinition {
     strictProps: ConstituentElement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstituentElement';
-    description: "A chemical element that forms part of a material's composition.";
+    description: "A chemical element that forms part of a material's composition, drawn from the periodic table.";
     displayName: 'Constituent Element';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ConstituentElement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       materials: $ObjectMetadata.Link<MaterialRecord, false>;
@@ -157,6 +178,12 @@ export interface ConstituentElement extends $ObjectTypeDefinition {
        *   display name: 'AtomicNumber'
        */
       atomicNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface ConstituentElement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StandardAtomicMass'
+       *   display name: 'OntologyVerificationState'
        */
-      standardAtomicMass: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StandardAtomicWeight'
+       */
+      standardAtomicWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
